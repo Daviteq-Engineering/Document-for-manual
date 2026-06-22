@@ -1,0 +1,40 @@
+,SLAVE,FC,REG,#REG,FORMAT,PARAMETER,VALUE ON MEMMAP,VALUE TO WRITE,EXCEPTION,DESCRIPTION
+,,,,,,WSLRW-V1A-6 CUSTOMER TEMPLATE,,,,
+TRUE,0,3,0,5,string,FW_CODE,,,,Read Only;Code of LoRaWAN sensor type
+TRUE,0,3,5,4,string,FW_VERSION,,,,Read Only;mmdd = month / day; Firmware version
+TRUE,0,3,9,2,string,HW_VERSION,,,,Read Only;Hardware version
+TRUE,0,3,11,4,string,lorawan protocol version,,,,Read Only;LoRawan protocol version v1.0.3
+TRUE,0,3,15,2,string,ME_VERSION,,,,Read Only;Mechanical version
+TRUE,0,3,27,4,hex,deviceEUI,,,,Read Only;a 64-bit globally unique End-Device Identifier. Used during JOIN phase in OTAA mode
+TRUE,0,3,31,4,hex,LRW appEUI,,,,Read Only;a 64-bit globally unique Application Identifier. Used during JOIN phase in OTAA mode
+TRUE,0,3,35,8,hex,LRW appKey,,,,Read Only;an AES 128-bit Root Key; Application key used by both End-Device and Network to derive the NwkSKey and AppSKey session keys. Used during JOIN phase in OTAA mode
+TRUE,0,3,63,2,string,LRW join mode,,,,Read Only;OTAA: Over-the-Air activation; ABP: Activation by Personalization 
+TRUE,0,3,65,4,string,LRW network mode,,,,Read Only;A public LoRaWAN network; A private LoRaWAN network
+TRUE,0,3,69,3,string,region code,,,,Read Only;AS923-1; ;KR920; ;AU915; ;US915; ;EU868; ;IN865; ;RU864; ;AS923-2; ;AS923-3; ;AS923-1 Japan
+TRUE,0,3,72,4,string,LRW data rate,,,,Read Only;1.FOR US915: ;DR0:980; ;DR1:1760; ;DR2:3125; ;DR3:5470 ;;2.FOR AS923; AU915:;DR2:980; ;DR3:1760; ;DR4:3125; ;DR5:5470;;3.FOR Others Region:;DR0:250; ;DR1:440; ;DR2:980; ;DR3:1760; ;DR4:3125; ;DR5:5470
+TRUE,0,3,76,3,string,bandwidth,,,,Read Only;BW125; BW250; BW500
+TRUE,0,3,79,2,string,spread factor,,,,Read Only;SF12; SF11; SF10; SF9; SF8; SF7
+TRUE,0,3,81,4,string,activation of ADR,,,,Read Only;ADR ON; ADR OFF
+TRUE,0,3,103,1,uint16,sensor type,,,,Read Only;1-254: sensor types; 255: no sensor
+TRUE,0,3,259,9,string,SERIAL_NUMBER,,,,Read Only;Require write PASSWORD_FOR_SERIAL_NUMBER first. After 1 hour; this password will be deleted automatically.
+TRUE,0,3,270,4,hex,lora appEUI,,,,Read Only;a 64-bit globally unique Application Identifier. Used during JOIN phase in OTAA mode
+TRUE,0,3,274,8,hex,lora appKey,,,,Read Only;an AES 128-bit Root Key; Application key used by both End-Device and Network to derive the NwkSKey and AppSKey session keys. Used during JOIN phase in OTAA mode
+TRUE,0,3,306,1,uint16,class mode,,,,Read Only;End-Device Classes:;0: class A.;2: class C.
+TRUE,0,3,317,1,uint16,region,,,,Read Only;1: AS923-1; ;2: KR920; ;3: AU915; ;4: US915; ;5: EU868; ;6: IN865; ;7: RU864; ;8: AS923-2; ;9: AS923-3; ;10: AS923-1 Japan
+TRUE,0,3,318,1,uint16,data rate,,,,Read Only;1.FOR US915: ;0 = 980; ;1 = 1760; ;2 = 3125; ;3 = 5470;;2.FOR AS923; AU915:;2 = 980; ;3 = 1760; ;4 = 3125; ;5 = 5470;;3.FOR Other Region:;0 = 250; ;1 = 440; ;2 = 980; ;3 = 1760; ;4 = 3125; ;5 = 5470
+TRUE,0,3,319,1,uint16,tx power,,,,Read Only;Transmit power in dBm
+TRUE,0,3,320,1,uint16,adaptive data rate,,,,Read Only;1: ADR ON; 0: ADR OFF
+TRUE,0,3,321,1,uint16,frequency channels for EU868 IN865 RU864 KR920 AS923 AU915 US915,,,,Read Only;Enable to change the frequency channels in band EU868 IN865 RU864 KR920 AS923 AU915 US915:;+ 1: Only Default Channels;+ 0: Default Channels and Different Channels;;
+TRUE,0,3,322,1,uint16,Channel_No_of_1st_Freq_for_AU915_US915,,,,"Read Only;The  channel number of first frequency  for AU915 and US915 WHEN ""frequency channels for EU868 IN865 RU864 KR920 AS923 AU915 US915"" is configured to 0:; 1.FOR US915: Channel_No_of_1st_Feq_for_AU915_US915 = ((START_FREQUENCY - 902.3MHz) / 0.2MHz) + 1;2.FOR AU915:;Channel_No_of_1st_Feq_for_AU915_US915 = ((START_FREQUENCY - 915.2MHz) / 0.2MHz) + 1"
+TRUE,0,3,323,1,uint16,No_of_Channels_for_AU915_US915,,,,"Read Only;The total number of channel for AU915 and US915 WHEN ""frequency channels for EU868 IN865 RU864 KR920 AS923 AU915 US915"" is configured to 0:;No_of_Channels_for_AU915_US915 = ((STOP_FREQUENCY - START_FREQUENCY) / 0.2MHz) + 1"
+TRUE,0,3,326,1,uint16,RF_PACKET_INTERVAL,,,,Read/Write;The minimum sending interval between uplinks; unit of second
+TRUE,0,3,327,1,uint16,MAX_JOIN_DELAY,,,,Read/Write;Maximum possible delay time for sending Join Request since device is power up; unit of second. The delay time is random number from 0 to MAX_JOIN_DELAY
+TRUE,0,3,330,4,hex,CURRENT_CONFIGURATION,,,,Read/Write;Current configuration code of device. This code contain main configurations of the device such as sending frequency; measure periods...Details of these main configurations are in section D. DOWNLINK TYPE 0 MESSAGE FORMAT. This configuration code could be written via Downlink type 0; port 1 from network server
+TRUE,0,3,334,2,float,CONSTANT_A,,,,Read/Write;Constant a for scaling measured value
+TRUE,0,3,336,2,float,CONSTANT_B,,,,Read/Write;Constant b for scaling measured value
+TRUE,0,3,338,2,float,HIGH_CUT,,,,Read/Write;High cut value for  calculated value
+TRUE,0,3,340,2,float,CUTOFF_THRESHOLD,,,,Read/Write;The cut off value for calculated value;If calculated value =< CUTOFF_THRESHOLD ; SCALED_VALUE will equal  0
+TRUE,0,3,355,1,hex,FORCE_DATAGRAM_CONFIG,,,,Read/Write;Configuration for sent datagrams in force uplink; bitwise; bit 0-4 for datagram 0-4;0: datagram is not sent;1: datagram is sent;*Note: If multiple DATAGRAMs are configured; for example DATAGRAM 0+1 or 0+2 or 1+2 or 0+1+2; the sensor will send one DATAGRAM after another DATAGRAM.
+TRUE,0,3,381,1,uint16,ALARM_FREQ_FACTOR ,,,,Read/Write;ALARM_FREQ_FACTOR =;0: Final alarm sending period equal ALARM_PERIOD  in downlink 0 divided by  1 (default);;1:  Final alarm sending period  equal ALARM_PERIOD  in downlink 0 divided by  10
+TRUE,0,3,382,1,uint16,CYCLIC_FREQ_FACTOR ,,,,Read/Write;CYCLIC_FREQ_FACTOR =;0: Final cyclic data sending period equal CYCLIC_DATA_PERIOD  in downlink 0 divided by  1 (default);;1:  Final cyclic data sending period equal CYCLIC_DATA_PERIOD  in downlink 0 divided by  10;
+TRUE,0,3,386,14,string,ITEM_CODE,,,,Read/Write;Device item code
